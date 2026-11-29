@@ -17,6 +17,8 @@
 
   # Not used on this machine (#286).
   programs.awscli.enable = lib.mkForce false;
+  dotfiles.azureCli.enable = false;
+  dotfiles.gcloud.enable = false;
 
   home.packages = with pkgs; [
     # The browser the Hyprland bindings launch, and a second one.
