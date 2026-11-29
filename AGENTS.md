@@ -120,7 +120,7 @@ Manages 40+ tool configurations across multiple categories:
 - **Shells**: Bash, Zsh
 - **Terminals**: Kitty, WezTerm, Ghostty
 - **Window Managers**: AeroSpace, Sketchybar, JankyBorders (macOS); Hyprland, Waybar, swaync, swayosd, wlogout, rofi (`siraken-mba`)
-- **Dev Tools**: Git, GitUI, Zellij, Yazi, Direnv, Starship, Mise, Difftastic, Fzf, gh-dash, Lazydocker, Bat, Bottom, Fastfetch, Zoxide, AWS CLI
+- **Dev Tools**: Git, GitUI, Zellij, Yazi, Direnv, Starship, Mise, Difftastic, Fzf, gh-dash, Lazydocker, Bat, Bottom, Fastfetch, Zoxide, AWS CLI, Google Cloud CLI, Azure CLI
 - **Security**: 1Password Shell Plugins
 - **Media**: Spotify-player, Twitch-TUI, yt-dlp
 - **AI Agents**: Claude Code, Antigravity CLI, Codex, OpenCode, APM

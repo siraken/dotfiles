@@ -91,7 +91,6 @@
           "alt-tab"
           "appcleaner"
           "audacity"
-          "azure-cli"
           "background-music"
           "blackhole-2ch"
           "blackhole-16ch"
