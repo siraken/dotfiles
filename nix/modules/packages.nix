@@ -96,6 +96,7 @@ with pkgs;
     # Cloud and infrastructure
     act # GitHub Actions local runner
     ansible # configuration management
+    cf # Cloudflare CLI (API and Workers, beta)
     cloudflared # Cloudflare tunnel
     flyctl # Fly.io CLI
     rclone # cloud storage sync
