@@ -1,5 +1,15 @@
 theme = "dracula"
 
+# Client ID of my own Spotify app (redirect URI: http://127.0.0.1:8989/login),
+# read from the personal 1Password account. The item is referenced by ID
+# because its title contains '|', which secret references do not allow.
+client_id_command = { command = "op", args = [
+  "read",
+  "--account",
+  "my.1password.com",
+  "op://Private/qqyblwq3ep5ozacfmfhac42tlm/username",
+] }
+
 client_port = 8080
 playback_format = """
 {status} {track} • {artists}
