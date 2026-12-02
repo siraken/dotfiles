@@ -1,9 +1,3 @@
-# バーの外にカーソルが出たら popup を閉じる
-if [ "$SENDER" = "mouse.exited.global" ]; then
-  sketchybar --set "$NAME" popup.drawing=off
-  exit 0
-fi
-
 # ラベルの上限幅（ピクセル）。ノッチを避けるための値で default.nix から渡される。
 LABEL_MAX_WIDTH="${1:-204}"
 
@@ -19,7 +13,7 @@ fi
 # どちらも起動していなければ osascript を呼ばずに終了する
 if ! pgrep -xq 'Spotify|Music'; then
   if [ "$PREV_STATE" != "off" ]; then
-    sketchybar --set "$NAME" drawing=off popup.drawing=off
+    sketchybar --set "$NAME" drawing=off
     printf '%s\n' "off" >"$MEDIA_STATE"
   fi
   exit 0
@@ -102,7 +96,7 @@ done <<<"$MEDIA_INFO"
 # どちらも起動していない、または再生対象が無い場合はアイテムごと隠す
 if [ -z "$SOURCE" ]; then
   if [ "$PREV_STATE" != "off" ]; then
-    sketchybar --set "$NAME" drawing=off popup.drawing=off
+    sketchybar --set "$NAME" drawing=off
     printf '%s\n' "off" >"$MEDIA_STATE"
   fi
   exit 0
@@ -130,11 +124,9 @@ esac
 if [ "$STATE" = "playing" ]; then
   ICON_COLOR="$BRAND_COLOR"
   LABEL_COLOR="$COLOR_WHITE"
-  PLAY_ICON="󰏤"
 else
   ICON_COLOR="$COLOR_MUTED"
   LABEL_COLOR="$COLOR_MUTED"
-  PLAY_ICON="󰐊"
 fi
 
 # Apple Music はライブラリに入っていないストリーミング曲だと current track が
@@ -198,7 +190,6 @@ sketchybar --set "$NAME" \
   label="$LABEL" \
   label.color="$LABEL_COLOR" \
   background.color="$COLOR_BG" \
-  background.drawing=on \
-  --set media.popup.play icon="$PLAY_ICON"
+  background.drawing=on
 
 printf '%s\n' "$STATE_KEY" >"$MEDIA_STATE"

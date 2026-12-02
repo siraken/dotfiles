@@ -185,4 +185,4 @@ home-manager switch --flake .#siraken@wsl-ubuntu
   python3 -c 'import sys, pathlib; t = pathlib.Path(sys.argv[1]).read_text(); print(sorted({hex(ord(c)) for c in t if 0xe000 <= ord(c) <= 0xf8ff or ord(c) >= 0xf0000}))' path/to/file
   ```
 
-- **Sketchybar measures a label by its ink**, so characters without ink at either end of a label are dropped: plain spaces, and also NBSP (U+00A0), FIGURE SPACE (U+2007) and the Braille blank (U+2800). Swapping in another blank character does not help. To indent, strip the leading spaces and convert them to `label.padding_left` (Hack is monospaced with a 0.6 em advance: 7.2 px per character at 12 pt). See `nix/services/darwin/sketchybar/plugins/clock_click.sh`.
+- **Sketchybar measures a label by its ink**, so characters without ink at either end of a label are dropped: plain spaces, and also NBSP (U+00A0), FIGURE SPACE (U+2007) and the Braille blank (U+2800). Swapping in another blank character does not help. To indent, strip the leading spaces and convert them to `label.padding_left` (Hack is monospaced with a 0.6 em advance: 7.2 px per character at 12 pt).

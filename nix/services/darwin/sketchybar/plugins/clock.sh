@@ -1,9 +1,3 @@
-# バーの外にカーソルが出たら popup を閉じる
-if [ "$SENDER" = "mouse.exited.global" ]; then
-  sketchybar --set "$NAME" popup.drawing=off
-  exit 0
-fi
-
 sketchybar --set "$NAME" \
   icon=󰃰 \
   icon.color="$COLOR_ORANGE" \
