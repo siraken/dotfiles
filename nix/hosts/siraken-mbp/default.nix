@@ -99,8 +99,6 @@
           "burp-suite"
           "chatgpt"
           "claude"
-          "cursor"
-
           "cyberduck"
           "discord"
           "docker-desktop"
@@ -120,6 +118,8 @@
           "google-chrome@beta"
           "google-chrome@canary"
           "google-drive"
+          # Formerly "cursor"; Homebrew renamed the cask.
+          "grok-build-app"
           "hammerspoon"
           "handbrake-app"
           "imageoptim"
