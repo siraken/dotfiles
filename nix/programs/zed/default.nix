@@ -1,50 +1,11 @@
-{ pkgs, ... }:
+# Zed's settings live in `config/zed/settings.json`, linked into place with
+# `mkRepoLink` rather than generated from `userSettings`. Zed rewrites that file
+# itself (its settings UI, and the migrations behind "Your settings are out of
+# date"); it resolves the symlink before writing, so with the out-of-store link
+# those writes land in the checkout and show up in `git diff`.
+{ mkRepoLink, ... }:
 {
-  programs.zed-editor = {
-    enable = true;
+  programs.zed-editor.enable = true;
 
-    userSettings = {
-      disable_ai = true;
-      telemetry = {
-        diagnostics = false;
-        metrics = false;
-      };
-      vim_mode = true;
-      vim = {
-        toggle_relative_line_numbers = true;
-      };
-      ui_font_size = 18;
-      agent_ui_font_size = 16;
-      buffer_font_size = 14;
-      buffer_font_family = "Hack Nerd Font Mono";
-      theme = {
-        mode = "system";
-        light = "Tokyo Night Light";
-        dark = "Tokyo Night";
-      };
-      terminal = {
-        shell = {
-          program = "zsh";
-        };
-        toolbar = {
-          breadcrumbs = false;
-        };
-        font_family = "Hack Nerd Font Mono";
-      };
-      indent_guides = {
-        background_coloring = "indent_aware";
-      };
-      relative_line_numbers = "enabled";
-      tabs = {
-        git_status = true;
-      };
-      git_panel = {
-        dock = "left";
-      };
-      project_panel = {
-        dock = "left";
-        folder_icons = true;
-      };
-    };
-  };
+  xdg.configFile."zed/settings.json".source = mkRepoLink "config/zed/settings.json";
 }
