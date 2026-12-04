@@ -1,4 +1,11 @@
 {
+  "agent": {
+    "favorite_models": [],
+    "model_parameters": [],
+    "auto_compact": {
+      "threshold": "90%"
+    }
+  },
   "disable_ai": true,
   "telemetry": {
     "diagnostics": false,
