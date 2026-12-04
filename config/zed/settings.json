@@ -1,4 +1,5 @@
 {
+  "icon_theme": "Zed (Default)",
   "agent": {
     "favorite_models": [],
     "model_parameters": [],
@@ -23,6 +24,9 @@
     "mode": "system",
     "light": "Tokyo Night Light",
     "dark": "Tokyo Night"
+  },
+  "auto_install_extensions": {
+    "tokyo-night": true
   },
   "terminal": {
     "shell": {
