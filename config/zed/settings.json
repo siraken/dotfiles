@@ -1,13 +1,22 @@
 {
   "icon_theme": "Zed (Default)",
   "agent": {
+    "dock": "right",
+    "commit_message_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6.2-sol",
+      "enable_thinking": false
+    },
+    "threads_sidebar": {
+      "position": "right"
+    },
     "favorite_models": [],
     "model_parameters": [],
     "auto_compact": {
       "threshold": "90%"
     }
   },
-  "disable_ai": true,
+  "disable_ai": false,
   "telemetry": {
     "diagnostics": false,
     "metrics": false
@@ -26,7 +35,13 @@
     "dark": "Tokyo Night"
   },
   "auto_install_extensions": {
-    "tokyo-night": true
+    "tokyo-night": true,
+    "nix": true
+  },
+  "languages": {
+    "Nix": {
+      "language_servers": ["nil", "!nixd", "..."]
+    }
   },
   "terminal": {
     "shell": {
