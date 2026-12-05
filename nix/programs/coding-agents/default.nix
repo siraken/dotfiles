@@ -51,7 +51,7 @@ in
       example = [ "claude-code" ];
       description = ''
         The agents to install, by package name (claude-code, codex,
-        antigravity-cli, opencode, apm, copilot-cli, cursor-agent, grok,
+        antigravity-cli, opencode, pi, apm, copilot-cli, cursor-agent, grok,
         muse-code); null installs all of them. Their configuration is written
         either way.
       '';
@@ -124,6 +124,13 @@ in
           theme = "GitHub";
         };
       };
+    };
+
+    programs.pi-coding-agent = {
+      enable = true;
+      package = agentPackage "pi" pkgs.llm-agents.pi;
+      # Written to ~/.pi/agent/AGENTS.md.
+      context = instructions;
     };
 
     programs.opencode = {
