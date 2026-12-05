@@ -137,10 +137,16 @@ in
       enable = true;
       package = agentPackage "opencode" pkgs.llm-agents.opencode;
       context = instructions;
-      # Only with a package: without one, home-manager assumes OpenCode 2,
-      # which has no tui.json, and warns on every switch.
-      tui = lib.mkIf (config.programs.opencode.package != null) {
-        theme = "tokyonight";
+      # OpenCode 2 and herdr write cli.json at runtime (TUI changes, plugin
+      # registration), so it stays theirs: what is declared here goes in a
+      # separate layer, loaded through OPENCODE_CONFIG and
+      # OPENCODE_CLI_CONFIG_CONTENT.
+      mutableSettings = true;
+      # OpenCode 2 reads cli.json; tui.json was OpenCode 1's.
+      cli = {
+        theme = {
+          name = "tokyonight";
+        };
       };
       settings = {
         "$schema" = "https://opencode.ai/config.json";
