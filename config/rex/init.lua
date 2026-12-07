@@ -1,17 +1,21 @@
--- Rex (Superlogical) の設定ファイル。
+-- Rex (Superlogical) の設定ファイル。ドキュメント:
+--   https://www.superlogical.com/rex/docs (各ページは末尾に .md で Markdown)
 --
 -- Rex がファイルから読むのはキーバインド (rex.bind / rex.unbind)、モード
--- (rex.mode)、独自アクション (rex.action) とイベントハンドラ (rex.on) だけ。
--- フォント・テーマ・サイドバーなどアプリの設定は macOS の defaults
--- (com.superlogical.rex) に保存され、このファイルでは扱わない。
+-- (rex.mode)、独自アクション (rex.action)、設定 (rex.set) など。フォント・
+-- テーマ・サイドバーなどアプリの設定は macOS の defaults
+-- (com.superlogical.rex) に保存され、このファイルでは扱わない。rex.on は
+-- 設定ファイルでは呼ばれないので、イベント処理は `rex do` で動かす。
 --
--- 確認とリロード (rex CLI は /Applications/Rex.app/Contents/Helpers/ 配下):
+-- 確認とリロード (rex CLI は Rex Server.app に入っていて PATH には無い。
+-- ~/Library/Application Support/com.superlogical.rex/RexServer/Versions/
+-- Current/Rex Server.app/Contents/MacOS/rex):
 --   rex config check ~/dotfiles/config/rex/init.lua
 --   rex config reload
 --   rex keymap
+--   rex do ~/dotfiles/config/rex/init.lua --action NAME   (リロード前に試す)
 --
--- 書き方 (0.1.0-preview.21 時点。公開ドキュメントが無いので `rex config check`
--- で確かめたもの):
+-- 書き方:
 --   rex.bind(KEY, ACTION[, ARGS])    ACTION は `rex -C <app> actions` の名前
 --   rex.mode(NAME[, { exclusive = BOOL }])
 --   KEY は "cmd+shift+r"、シーケンスは "ctrl+b>c"、モード内は "resize/h"
@@ -51,3 +55,26 @@ rex.bind("resize/q", "client.mode.exit")
 
 -- コピーモード: スクロールバックを vim 風に辿って選択する。
 rex.bind("cmd+shift+c", "pane.copy_mode.enter")
+
+-- 独自アクション: actions/ の *.lua を 1 ファイル 1 アクションで読み込む。
+-- ファイルを足すだけで済むようにして、アクションごとの変更が init.lua で
+-- ぶつからないようにしている。_ で始まるファイルは共有ヘルパー。
+-- require は init.lua のあるディレクトリから探すので、actions/ も
+-- init.lua の隣に link する (nix/programs/rex/default.nix)。
+-- リロードで Lua の状態が引き継がれても読み直されるよう、require の
+-- キャッシュを先に捨てる。
+for mod in pairs(package.loaded) do
+  if mod:match("^actions%.") then
+    package.loaded[mod] = nil
+  end
+end
+local config_dir = debug.getinfo(1, "S").source:gsub("^@", ""):match("^(.*)/[^/]*$")
+local listing = rex.exec({ "/bin/ls", config_dir .. "/actions/" })
+if listing and listing.ok then
+  for file in listing.stdout:gmatch("[^\n]+") do
+    local name = file:match("^(%a[%w_]*)%.lua$")
+    if name then
+      require("actions." .. name)
+    end
+  end
+end
