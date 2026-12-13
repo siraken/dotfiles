@@ -99,7 +99,7 @@ Personal dotfiles management system combining Nix and declarative configuration 
 - Tools whose generated file is owned by home-manager pull the repo file in instead of being replaced wholesale: ghostty `config-file`, kitty `include`, git `includes`, shells `source`, emacs `load-file`, vim `source`. They take the path from the `repoPath` helper, never a hard-coded `~/dotfiles/...`, so they follow `dotfiles.linkMode` too.
 - Host-varying / generated bits stay in Nix (identity & signing, gpg, font-size, lib-generated ignores, shell integration).
 - nixvim and shell-integration tools (atuin, direnv, starship, etc.) remain fully Nix-managed.
-- Exception: `home/.claude/settings.json` is **not** linked. It is the declarative base that `nix/programs/coding-agents/claude-settings.nix` merges into a regular `~/.claude/settings.json` on every switch (three-way, `merge-settings.jq`), so what Claude Code and other tools write at runtime (auto mode notes, hooks, `/config` changes, backups) stays in `~/.claude` and never reaches this public repo. Edit the repo file and switch to change a declared setting.
+- Exception: `home/.claude/settings.json` is **not** linked. It is the declarative base (plus the deny / ask lists generated from `policy.nix`) that `nix/programs/coding-agents/claude-settings.nix` merges into a regular `~/.claude/settings.json` on every switch (three-way, `merge-settings.jq`), so what Claude Code and other tools write at runtime (auto mode notes, hooks, `/config` changes, backups) stays in `~/.claude` and never reaches this public repo. Edit the repo file and switch to change a declared setting.
 
 **Per-persona git config (`secrets.toml`)**:
 
@@ -138,6 +138,7 @@ Manages 40+ tool configurations across multiple categories:
 - `config/` - Native config files mirroring `~/.config` (out-of-store linked)
 - `home/` - Native config files mirroring `~` for non-XDG paths (e.g. `home/.claude/settings.json`)
 - `nix/programs/coding-agents/` - Coding agent configurations (Claude Code, Antigravity CLI, Codex, OpenCode, APM)
+  - Shared across agents: the instructions (`instructions` in `default.nix`), the MCP servers (`programs.mcp.servers`; Claude Code gets the list minus the servers its plugins already provide) and the permission baseline (`policy.nix`, rendered into each agent's format). Add to these rather than to one agent's config; Claude Code's allow list is the one Claude-only extra.
 
 ## Git Commit Guidelines
 

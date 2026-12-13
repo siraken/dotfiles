@@ -3,7 +3,8 @@
 #   $r: the live ~/.claude/settings.json (what Claude Code and other tools
 #       have written at runtime)
 #   $p: the repo base applied by the previous switch (null on the first run)
-#   $b: the repo base being applied now (home/.claude/settings.json)
+#   $b: the base being applied now (home/.claude/settings.json plus the
+#       shared policy, see claude-settings.nix)
 #
 # - A key the repo declares takes the repo's value; objects merge recursively.
 # - Arrays keep the entries added at runtime: (runtime - previous base) are

@@ -18,7 +18,27 @@
 }:
 let
   jq = lib.getExe pkgs.jq;
-  base = ../../../home/.claude/settings.json;
+
+  # The shared permission baseline (policy.nix) in Claude Code's syntax. Its
+  # deny / ask entries come first in the base; the repo file adds Claude-only
+  # entries (the allow list) on top.
+  policy = import ./policy.nix;
+  bash = c: "Bash(${lib.concatStringsSep " " c}:*)";
+  policyPermissions = pkgs.writeText "claude-policy-permissions.json" (
+    builtins.toJSON {
+      deny =
+        map (f: "Read(${f})") policy.secretFiles
+        ++ map (f: "Edit(${f})") policy.secretFiles
+        ++ map bash policy.denyCommands;
+      ask = map bash policy.askCommands;
+    }
+  );
+  base = pkgs.runCommand "claude-settings-base.json" { } ''
+    ${jq} --slurpfile p ${policyPermissions} '
+      .permissions.deny = ($p[0].deny + ((.permissions.deny // []) - $p[0].deny))
+      | .permissions.ask = ($p[0].ask + ((.permissions.ask // []) - $p[0].ask))
+    ' ${../../../home/.claude/settings.json} > $out
+  '';
   mergeScript = ./merge-settings.jq;
   stateFile = "${config.xdg.stateHome}/dotfiles/claude-settings-base.json";
 in
