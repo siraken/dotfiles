@@ -17,7 +17,6 @@
     inputs.op-shell-plugins.hmModules.default
     # programs (cross-platform)
     ../../programs/1password-shell-plugins
-    ../../programs/coding-agents
     ../../programs/emacs
     ../../programs/husky
     ../../programs/nano

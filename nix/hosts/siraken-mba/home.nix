@@ -1,19 +1,13 @@
 { lib, pkgs, ... }:
 {
   imports = [
-    # standard rather than full to keep this 8 GB machine light, plus the
-    # coding agents from full.
+    # standard rather than full to keep this 8 GB machine light.
     ../../home/profiles/standard.nix
     ../../modules/home/nixos-host.nix
-    ../../programs/coding-agents
     ./cli.nix
     ../../programs/hyprland
     ../../programs/wezterm
   ];
-
-  # Only Claude Code is used here; the other agents keep their configuration
-  # (#286).
-  dotfiles.codingAgents.agents = [ "claude-code" ];
 
   # Not used on this machine (#286).
   programs.awscli.enable = lib.mkForce false;
