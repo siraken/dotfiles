@@ -1,9 +1,24 @@
 { pkgs, ... }:
 {
   home.packages = [
-    (pkgs.writeShellScriptBin "gco" (builtins.readFile ./gco.sh))
+    (pkgs.writeShellApplication {
+      name = "gco";
+      runtimeInputs = with pkgs; [
+        fzf
+        git
+        gnugrep
+      ];
+      text = builtins.readFile ./gco.sh;
+    })
 
-    (pkgs.writeShellScriptBin "gd-select" (builtins.readFile ./gd-select.sh))
+    (pkgs.writeShellApplication {
+      name = "gd-select";
+      runtimeInputs = with pkgs; [
+        fzf
+        ghq
+      ];
+      text = builtins.readFile ./gd-select.sh;
+    })
 
     (pkgs.writeShellApplication {
       name = "gau";

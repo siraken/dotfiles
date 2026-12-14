@@ -1,4 +1,15 @@
-branch=$(git branch --all | sed 's/^[* ]*//' | fzf)
+# gco - interactive branch switcher using fzf
+branch=$(
+  (git branch --all --format='%(refname:short)' | grep -v '/HEAD$' || true) |
+    fzf
+) || exit 0
+
 if [ -n "$branch" ]; then
-  git checkout "$(echo "$branch" | sed 's#remotes/origin/##')"
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    git checkout "$branch"
+  else
+    # Strip the remote prefix (`origin/foo` -> `foo`) so git creates a tracking
+    # branch instead of detaching HEAD.
+    git checkout "${branch#*/}"
+  fi
 fi
