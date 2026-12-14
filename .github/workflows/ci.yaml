@@ -16,10 +16,23 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: DeterminateSystems/determinate-nix-action@131015bad844610e5e6300f8a143bf625d3e74f4 # v3.17.0
+      # Use the same binary caches as the hosts (nix/modules/nix-cache-list.nix).
+      # Without cache.numtide.com the coding agents from llm-agents (codex,
+      # claude-code, ...) in the `standard` profile are built from source, and
+      # the runner dies after about 75 minutes.
+      - name: Configure binary caches
+        run: |
+          {
+            echo 'NIX_CONFIG<<EOF'
+            nix run .#nix-cache-conf
+            echo 'EOF'
+          } >>"$GITHUB_ENV"
       # Builds checks.x86_64-linux: treefmt, pre-commit, eval-all — a pure
       # evaluation of every system and home configuration (macOS included) —
       # and real builds of the generic `base` / `standard` home profiles. The
       # host systems themselves are not built here: one system closure is
       # 12.4 GiB and a GitHub-hosted runner only has 14 GB of disk.
       - name: Run nix flake check
-        run: nix flake check --print-build-logs
+        run: |
+          nix config show substituters
+          nix flake check --print-build-logs
