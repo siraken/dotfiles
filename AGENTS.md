@@ -115,13 +115,12 @@ Personal dotfiles management system combining Nix and declarative configuration 
 Manages 40+ tool configurations across multiple categories:
 
 - **Editors**: Neovim (via [Nixvim](https://github.com/nix-community/nixvim)), Vim, Helix, Zed
-- **IDEs**: VS Code
 - **Shells**: Bash, Zsh
 - **Terminals**: Kitty, WezTerm, Ghostty
 - **Window Managers**: AeroSpace, Sketchybar, JankyBorders (macOS); Hyprland, Waybar, swaync, swayosd, wlogout, rofi (`siraken-mba`)
 - **Dev Tools**: Git, GitUI, Zellij, Yazi, Direnv, Starship, Mise, Difftastic, Fzf, gh-dash, Lazydocker, Bat, Bottom, Fastfetch, Zoxide, AWS CLI, Google Cloud CLI, Azure CLI
 - **Security**: 1Password Shell Plugins
-- **Media**: Spotify-player, Twitch-TUI, yt-dlp
+- **Media**: Spotify-player, yt-dlp
 - **AI Agents**: Claude Code, Antigravity CLI, Codex, OpenCode, APM
 - **Networking**: Tailscale
 

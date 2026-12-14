@@ -7,10 +7,6 @@ let
   homeDir = config.users.users.${userProfile.username}.home;
 in
 {
-  imports = [
-    ../../modules/darwin/launchd-services.nix
-  ];
-
   # The two external displays at the desk each get a fixed workspace. Without
   # this, every persistent workspace (1-9) lives on the main display, so at
   # startup AeroSpace gives each external display a fresh stub workspace

@@ -1,9 +1,4 @@
-{ pkgs, lib, ... }:
-let
-  # プレフィックス付きツールをマッピングするヘルパー関数
-  prefixTools =
-    prefix: tools: lib.mapAttrs' (name: value: lib.nameValuePair "${prefix}:${name}" value) tools;
-in
+{ ... }:
 {
   programs.mise = {
     enable = true;

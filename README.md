@@ -162,7 +162,6 @@ All program configurations are managed as Nix modules under [`nix/programs/`](ni
 | Neovim | [`nix/programs/vim/`](nix/programs/vim/) | Configured via [Nixvim](https://github.com/nix-community/nixvim) |
 | Vim | [`nix/programs/vim/`](nix/programs/vim/) | Shares module with Neovim |
 | Helix | [`nix/programs/helix/`](nix/programs/helix/) | |
-| VS Code | [`nix/programs/vscode/`](nix/programs/vscode/) | |
 
 ### Shells
 
