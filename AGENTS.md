@@ -15,6 +15,9 @@ curl -sSfL https://artifacts.nixos.org/nix-installer | sh -s -- install --enable
 cd dotfiles
 sudo nix run nix-darwin#darwin-rebuild -- switch --flake .#siraken-mbp
 
+# Any known host: detect hostname and apply OS layer (when managed) then home-manager
+nix run .#switch
+
 # macOS: both layers at once (`nix run .#macmini` for the Mac mini)
 nix run .#mbp
 
@@ -22,7 +25,7 @@ nix run .#mbp
 sudo darwin-rebuild switch --flake .#siraken-mbp
 home-manager switch -b hm-backup --flake .#siraken@siraken-mbp
 
-# NixOS (wsl-nixos, siraken-mba)
+# NixOS: both layers at once (`nix run .#mba`, `nix run .#wsl-nixos`) or one at a time
 sudo nixos-rebuild switch --flake .#wsl-nixos
 home-manager switch -b hm-backup --flake .#siraken@wsl-nixos
 

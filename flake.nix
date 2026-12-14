@@ -232,13 +232,21 @@
         // {
           apps =
             let
-              darwinApp = mkApp pkgs;
               homeManager = "${home-manager.packages.${system}.home-manager}/bin/home-manager";
-              # nix-darwin owns the OS layer and home-manager the user
+              # nix-darwin / NixOS owns the OS layer and home-manager the user
               # environment; apply both, OS first.
-              switchHost = host: ''
+              switchDarwinHost = host: ''
                 set -e
                 sudo darwin-rebuild switch --flake ${self}#${host}
+                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host}
+              '';
+              switchNixosHost = host: ''
+                set -e
+                sudo nixos-rebuild switch --flake ${self}#${host}
+                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host}
+              '';
+              switchHomeOnly = host: ''
+                set -e
                 ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host}
               '';
             in
@@ -254,13 +262,44 @@
                   echo "extra-substituters = ${nixpkgs.lib.concatStringsSep " " caches.substituters}"
                   echo "extra-trusted-public-keys = ${nixpkgs.lib.concatStringsSep " " caches.trusted-public-keys}"
                 '';
-            }
-            // nixpkgs.lib.optionalAttrs (system == "aarch64-darwin") {
-              mbp = darwinApp "mbp" (switchHost "siraken-mbp");
-              macmini = darwinApp "macmini" (switchHost "siraken-macmini");
-              gc = darwinApp "gc" ''
+
+              gc = mkApp pkgs "gc" ''
                 nix store gc
               '';
+
+              # Detect the current host and apply its OS layer (when managed here)
+              # followed by its standalone home-manager configuration.
+              switch = mkApp pkgs "switch" ''
+                set -e
+                host="$(uname -n)"
+                host="''${host%%.*}"
+                case "$host" in
+                  siraken-mbp | siraken-macmini)
+                    sudo darwin-rebuild switch --flake ${self}#"$host"
+                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host"
+                    ;;
+                  siraken-mba | wsl-nixos)
+                    sudo nixos-rebuild switch --flake ${self}#"$host"
+                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host"
+                    ;;
+                  wsl-ubuntu)
+                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host"
+                    ;;
+                  *)
+                    echo "switch: unknown host '$host'; pass an explicit target or apply a generic profile" >&2
+                    exit 1
+                    ;;
+                esac
+              '';
+            }
+            // nixpkgs.lib.optionalAttrs (system == "aarch64-darwin") {
+              mbp = mkApp pkgs "mbp" (switchDarwinHost "siraken-mbp");
+              macmini = mkApp pkgs "macmini" (switchDarwinHost "siraken-macmini");
+            }
+            // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+              mba = mkApp pkgs "mba" (switchNixosHost "siraken-mba");
+              wsl-nixos = mkApp pkgs "wsl-nixos" (switchNixosHost "wsl-nixos");
+              wsl-ubuntu = mkApp pkgs "wsl-ubuntu" (switchHomeOnly "wsl-ubuntu");
             };
         };
 
