@@ -1,6 +1,6 @@
 # The full workstation profile: `standard` plus the interactive tooling that
 # every daily-driver machine shares (siraken-mbp, siraken-macmini, wsl-ubuntu,
-# wsl-nixos). `nixos-vm` deliberately stays on `standard`.
+# wsl-nixos). `siraken-mba` deliberately stays on `standard`.
 #
 # macOS-only additions live in `darwin.nix`.
 {

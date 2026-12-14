@@ -209,7 +209,6 @@
                 [
                   self.darwinConfigurations.siraken-mbp.system.drvPath
                   self.darwinConfigurations.siraken-macmini.system.drvPath
-                  self.nixosConfigurations.nixos-vm.config.system.build.toplevel.drvPath
                   self.nixosConfigurations.siraken-mba.config.system.build.toplevel.drvPath
                   self.nixosConfigurations.wsl-nixos.config.system.build.toplevel.drvPath
                 ]
@@ -280,9 +279,6 @@
         };
 
         nixosConfigurations = {
-          "nixos-vm" = import ./nix/hosts/nixos-vm {
-            inherit inputs userProfile;
-          };
           "wsl-nixos" = import ./nix/hosts/wsl-nixos {
             inherit inputs userProfile;
           };

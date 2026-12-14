@@ -22,7 +22,7 @@ nix run .#mbp
 sudo darwin-rebuild switch --flake .#siraken-mbp
 home-manager switch -b hm-backup --flake .#siraken@siraken-mbp
 
-# NixOS (wsl-nixos, nixos-vm, siraken-mba)
+# NixOS (wsl-nixos, siraken-mba)
 sudo nixos-rebuild switch --flake .#wsl-nixos
 home-manager switch -b hm-backup --flake .#siraken@wsl-nixos
 
@@ -63,7 +63,6 @@ Personal dotfiles management system combining Nix and declarative configuration 
   - `siraken-macmini` - Minimal macOS configuration (Mac mini)
   - `siraken@<host>` / `siraken@<profile>-<system>` - standalone home-manager configurations (see `nix/home/default.nix`)
   - `wsl-nixos` - WSL/NixOS system configuration
-  - `nixos-vm` - NixOS VM system configuration
   - `siraken-mba` - MacBook Air (Early 2014) system configuration (replaced its Omarchy install)
 
 ### Key Components
@@ -130,7 +129,7 @@ Manages 40+ tool configurations across multiple categories:
 
 - `aarch64-darwin` - Apple Silicon Macs (primary)
 - `x86_64-linux` - WSL/Ubuntu, NixOS and the MacBook Air
-- `aarch64-linux` - NixOS VM (nixos-vm)
+- `aarch64-linux` - Generic home-manager profiles
 
 ## Important Files
 

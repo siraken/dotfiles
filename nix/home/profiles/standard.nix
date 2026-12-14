@@ -1,5 +1,5 @@
 # `base` plus the interactive tooling for a host that is worked on but is not a
-# daily driver (nixos-vm).
+# daily driver (siraken-mba).
 {
   lib,
   pkgs,

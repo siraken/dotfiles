@@ -37,10 +37,6 @@ let
       homeModule = ../hosts/wsl-nixos/home.nix;
       isWSL = true;
     };
-    nixos-vm = {
-      system = "aarch64-linux";
-      homeModule = ../hosts/nixos-vm/home.nix;
-    };
     siraken-mba = {
       system = "x86_64-linux";
       homeModule = ../hosts/siraken-mba/home.nix;

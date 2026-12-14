@@ -26,7 +26,6 @@ Personal dotfiles management system combining [Nix Flakes](https://nixos.wiki/wi
 | `siraken@wsl-ubuntu` | Linux (x86_64) | home-manager | WSL/Ubuntu — user environment only |
 | `siraken@<profile>-<system>` | any | home-manager | Generic `base` / `standard` / `full` profile for hosts without an entry (e.g. production servers) |
 | `wsl-nixos` | Linux (x86_64) | NixOS | WSL/NixOS — full system configuration |
-| `nixos-vm` | Linux (aarch64) | NixOS | NixOS VM — virtual machine |
 | `siraken-mba` | Linux (x86_64) | NixOS | MacBook Air (Early 2014) — Hyprland desktop, replaced its Omarchy install ([#245](https://github.com/siraken/dotfiles/issues/245)) |
 | `siraken@<host>` | same as the host | home-manager | User environment of each host above, applied separately from the OS layer |
 
@@ -219,8 +218,7 @@ dotfiles/
 │   │   ├── siraken-mbp/       #   MacBook Pro
 │   │   ├── siraken-macmini/   #   Mac mini
 │   │   ├── siraken-mba/       #   MacBook Air (NixOS)
-│   │   ├── wsl-nixos/         #   WSL/NixOS
-│   │   └── nixos-vm/          #   NixOS VM
+│   │   └── wsl-nixos/         #   WSL/NixOS
 │   ├── home/                  # Standalone home-manager configurations
 │   │   ├── default.nix        #   Registry (siraken@<host>, siraken@<profile>-<system>)
 │   │   ├── profiles/          #   base ⊂ standard ⊂ full (+ darwin)
