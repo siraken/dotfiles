@@ -36,4 +36,34 @@
       else
         prev.purescript;
   })
+
+  # WORKAROUND: flyctl's TestVersionWithoutHostname re-runs itself under
+  # `/usr/bin/sandbox-exec` with a profile that denies the `kern.hostname`
+  # sysctl. Inside a Nix build on macOS that nested sandbox cannot be applied
+  # ("sandbox_apply: Operation not permitted"), so the test, and with it the
+  # whole build, fails. The test is Darwin-only, so the skip is too.
+  # Drop this once nixpkgs skips the test (flyctl 0.5.28 still runs it).
+  (final: prev: {
+    flyctl =
+      if final.stdenv.hostPlatform.isDarwin then
+        prev.flyctl.overrideAttrs (
+          old:
+          let
+            # `go test` keeps only the last `-skip`, so extend the existing
+            # pattern instead of adding a second flag.
+            lib = final.lib;
+            flags = old.checkFlags or [ ];
+            isSkip = lib.hasPrefix "-skip=";
+            skips = lib.filter isSkip flags;
+            skip = "TestVersionWithoutHostname";
+          in
+          {
+            checkFlags = lib.filter (f: !isSkip f) flags ++ [
+              (if skips == [ ] then "-skip=${skip}" else "${lib.last skips}|${skip}")
+            ];
+          }
+        )
+      else
+        prev.flyctl;
+  })
 ]
