@@ -14,12 +14,9 @@
     # same profile brings them on macOS, NixOS, and plain Linux alike.
     inputs.nix-index-database.homeModules.nix-index
     ../../programs/atuin
-    ../../programs/awscli
-    ../../programs/azure-cli
     # In standard rather than full so every interactive host gets the same
     # coding agents and configuration.
     ../../programs/coding-agents
-    ../../programs/gcloud
     # In standard rather than full: config/git/config (shared by every
     # profile) points `git dft` / `git dt` at `difft`.
     ../../programs/difftastic

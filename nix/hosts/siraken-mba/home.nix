@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 {
   imports = [
     # standard rather than full to keep this 8 GB machine light.
@@ -8,11 +8,6 @@
     ../../programs/hyprland
     ../../programs/wezterm
   ];
-
-  # Not used on this machine (#286).
-  programs.awscli.enable = lib.mkForce false;
-  dotfiles.azureCli.enable = false;
-  dotfiles.gcloud.enable = false;
 
   home.packages = with pkgs; [
     # The browser the Hyprland bindings launch, and a second one.
