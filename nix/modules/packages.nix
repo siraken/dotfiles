@@ -86,12 +86,10 @@ with pkgs;
 
     # Cloud and infrastructure
     act # GitHub Actions local runner
-    ansible # configuration management
     cf # Cloudflare CLI (API and Workers, beta)
     cloudflared # Cloudflare tunnel
     flyctl # Fly.io CLI
     rclone # cloud storage sync
-    kompose # K8s conversion
     # minikube # K8s local — disabled: nixpkgs build failure (makeShellWrapper API change)
     tenv # Terraform version manager
 
