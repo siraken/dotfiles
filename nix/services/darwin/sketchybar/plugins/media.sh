@@ -5,6 +5,18 @@ LABEL_MAX_WIDTH="${1:-204}"
 # perl の起動と sketchybar への再描画を省く。
 # forced（起動時や --update）および手動実行時はキャッシュを無視して必ず反映する。
 MEDIA_STATE="${TMPDIR:-/tmp}/sketchybar-media"
+
+save_state() {
+  local value="$1"
+  local tmp
+  tmp="$(mktemp "${MEDIA_STATE}.XXXXXX" 2>/dev/null)" || return 1
+  if printf '%s\n' "$value" >"$tmp" 2>/dev/null; then
+    mv -f "$tmp" "$MEDIA_STATE" 2>/dev/null || rm -f "$tmp"
+  else
+    rm -f "$tmp"
+  fi
+}
+
 PREV_STATE=""
 if [ "$SENDER" != "forced" ] && [ -n "$SENDER" ] && [ -r "$MEDIA_STATE" ]; then
   IFS= read -r PREV_STATE <"$MEDIA_STATE" || true
@@ -14,7 +26,7 @@ fi
 if ! pgrep -xq 'Spotify|Music'; then
   if [ "$PREV_STATE" != "off" ]; then
     sketchybar --set "$NAME" drawing=off
-    printf '%s\n' "off" >"$MEDIA_STATE"
+    save_state "off"
   fi
   exit 0
 fi
@@ -97,7 +109,7 @@ done <<<"$MEDIA_INFO"
 if [ -z "$SOURCE" ]; then
   if [ "$PREV_STATE" != "off" ]; then
     sketchybar --set "$NAME" drawing=off
-    printf '%s\n' "off" >"$MEDIA_STATE"
+    save_state "off"
   fi
   exit 0
 fi
@@ -192,4 +204,4 @@ sketchybar --set "$NAME" \
   background.color="$COLOR_BG" \
   background.drawing=on
 
-printf '%s\n' "$STATE_KEY" >"$MEDIA_STATE"
+save_state "$STATE_KEY"

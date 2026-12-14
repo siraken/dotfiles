@@ -5,23 +5,26 @@
   ...
 }:
 let
+  tn = import ../../../colors/tokyonight.nix;
+  argb = hex: "0xff${lib.removePrefix "#" hex}";
+
   # Colors (Tokyo Night theme)
   colors = {
     transparent = "0x00000000";
-    background = "0xff1a1b26";
-    surface = "0xff292e42";
+    background = argb tn.ui.bg;
+    surface = argb tn.ui.bgFocus;
     border = "0xff2f3549";
     shadow = "0x40000000";
     white = "0xffffffff";
-    muted = "0xff565f89";
-    purple = "0xff9d7cd8";
+    muted = argb tn.comment;
+    purple = argb tn.purple;
     # ワークスペースのフォーカス表示。塗りつぶしなので、細い文字として置くのとは
     # 濃さの見え方が変わる。palette 外の色を作らず、TokyoNight 自身が lualine 等で
     # 使っている「アクセント色を塗って文字を地の色にする」形にしている。
-    focusFill = "0xff7aa2f7"; # palette の blue
-    pink = "0xfff7768e";
-    orange = "0xffff9e64";
-    green = "0xff9ece6a";
+    focusFill = argb tn.blue;
+    pink = argb tn.red;
+    orange = argb tn.orange;
+    green = argb tn.lightGreen;
     spotifyGreen = "0xff1ed760";
     appleMusicPink = "0xffff4e6b";
   };
