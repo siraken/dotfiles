@@ -78,20 +78,11 @@ with pkgs;
 
     # Programming languages
     bun
-    lua
-    nim
     pnpm # Node.js package manager
-    purescript # PureScript compiler
     # sbcl # Common Lisp (disabled: ECL build fails on macOS)
-    scala
 
     # Build systems
-    cmake
     earthbuild # community fork of earthly (brew: earthly, upstream discontinued)
-    gradle
-    maven
-    ninja
-    sbt # Scala build
 
     # Cloud and infrastructure
     act # GitHub Actions local runner
@@ -108,7 +99,6 @@ with pkgs;
     devenv # composable dev environments
     glab # GitLab CLI
     graphviz # graph visualization
-    luarocks # Lua packages
     mkcert # local certificates
     ni # @antfu/ni - use the right package manager
     pandoc # document conversion
