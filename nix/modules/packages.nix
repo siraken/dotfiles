@@ -65,16 +65,8 @@ with pkgs;
 
   full = [
     # Terminal UI and productivity
-    genact # fake build animation
     gum # shell script UI
     pastel # color tool
-    vhs # terminal recording
-
-    # Miscellaneous CLI tools
-    hugo # static site generator
-    imapsync # IMAP mailbox synchronization
-    powershell # cross-platform shell
-    qsv # CSV toolkit (successor to xsv)
 
     # Programming languages
     bun
@@ -99,7 +91,6 @@ with pkgs;
     graphviz # graph visualization
     mkcert # local certificates
     ni # @antfu/ni - use the right package manager
-    pandoc # document conversion
     tea # Gitea CLI
     tor # anonymous network
   ]

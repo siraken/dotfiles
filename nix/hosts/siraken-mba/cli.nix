@@ -18,6 +18,5 @@
     devenv
     rclone
     mkcert
-    pandoc
   ];
 }
