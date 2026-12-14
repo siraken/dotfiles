@@ -2,8 +2,6 @@
 {
   programs.direnv = {
     enable = true;
-    enableBashIntegration = true;
-    enableZshIntegration = true;
     silent = false;
     nix-direnv.enable = true;
     config = {

@@ -1,10 +1,6 @@
 { mkRepoLink, ... }:
 {
-  programs.starship = {
-    enable = true;
-    enableBashIntegration = true;
-    enableZshIntegration = true;
-  };
+  programs.starship.enable = true;
 
   # Static prompt config lives in a repo file linked in place, so it is
   # editable without a rebuild. The starship module only generates

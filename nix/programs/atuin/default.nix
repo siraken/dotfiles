@@ -7,8 +7,6 @@
 {
   programs.atuin = {
     enable = true;
-    enableBashIntegration = true;
-    enableZshIntegration = true;
 
     # atuin 18.19 以降は `?` を AI 起動ウィジェットに bind するため、
     # URL のクエリ文字列などで `?` が打てなくなる。bind だけ外す
