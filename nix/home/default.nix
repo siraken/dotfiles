@@ -66,6 +66,9 @@ let
     ++ lib.optionals (lib.hasSuffix "-linux" system) [
       { targets.genericLinux.enable = true; }
     ];
+    # Generic profiles apply straight from GitHub without a local checkout, so
+    # keep links pointing into the Nix store (overriding full.nix's mkDefault).
+    dotfiles.linkMode = "store";
     home.stateVersion = "26.05";
   };
 in
