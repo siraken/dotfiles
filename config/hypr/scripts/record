@@ -11,7 +11,9 @@ set -euo pipefail
 refresh_bar() { pkill -RTMIN+8 -x '\.?waybar(-wrapped)?' || true; }
 running() { pgrep -x wf-recorder >/dev/null; }
 
-case "${1:-screen}" in
+mode="${1:-screen}"
+
+case "$mode" in
   status)
     if running; then
       printf '{"text": "\\uf111 REC", "tooltip": "Recording; click to stop", "class": "recording"}\n'
@@ -42,7 +44,7 @@ mkdir -p "$dir"
 file="$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4"
 args=(-c h264_vaapi -d /dev/dri/renderD128 -f "$file")
 
-case "$1" in
+case "$mode" in
   region)
     geometry=$(slurp -d) || exit 0
     args+=(-g "$geometry")

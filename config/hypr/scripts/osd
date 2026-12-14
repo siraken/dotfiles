@@ -18,7 +18,12 @@ level() { # device
   awk -v c="$cur" -v m="$max" 'BEGIN { printf "%.2f", c / m }'
 }
 
-case "$1:$2" in
+usage() {
+  echo "usage: osd volume|mic|brightness|keyboard ACTION" >&2
+  exit 2
+}
+
+case "${1:-}:${2:-}" in
   volume:raise) swayosd-client --output-volume +5 --max-volume 100 ;;
   volume:lower) swayosd-client --output-volume -5 ;;
   volume:raise-fine) swayosd-client --output-volume +1 --max-volume 100 ;;
@@ -32,6 +37,7 @@ case "$1:$2" in
       lower) brightnessctl -q -d "$dev" set 5%- ;;
       raise-fine) brightnessctl -q -d "$dev" set 1%+ ;;
       lower-fine) brightnessctl -q -d "$dev" set 1%- ;;
+      *) usage ;;
     esac
     show display-brightness-symbolic "$(level "$dev")"
     ;;
@@ -40,11 +46,9 @@ case "$1:$2" in
     case "$2" in
       raise) brightnessctl -q -d "$dev" set 10%+ ;;
       lower) brightnessctl -q -d "$dev" set 10%- ;;
+      *) usage ;;
     esac
     show keyboard-brightness-symbolic "$(level "$dev")"
     ;;
-  *)
-    echo "usage: osd volume|mic|brightness|keyboard ACTION" >&2
-    exit 2
-    ;;
+  *) usage ;;
 esac

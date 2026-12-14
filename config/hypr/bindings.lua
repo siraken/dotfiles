@@ -24,7 +24,7 @@ o.bind("SUPER + K", "Keybindings", menu .. "keys")
 o.bind("SUPER + ESCAPE", "System menu", "pkill wlogout || wlogout -b 3 -T 280 -B 280")
 o.bind("XF86PowerOff", "System menu", "pkill wlogout || wlogout -b 3 -T 280 -B 280", { locked = true })
 o.bind("SUPER + CTRL + V", "Clipboard history", o.script("clipboard-menu"))
-o.bind("SUPER + SHIFT + SPACE", "Toggle top bar", "pkill -SIGUSR1 waybar")
+o.bind("SUPER + SHIFT + SPACE", "Toggle top bar", "pkill -SIGUSR1 -x '\\.?waybar(-wrapped)?'")
 
 -- Universal copy / paste / cut: SUPER + C / V / X send the app's own shortcut,
 -- with the terminal variants for windows tagged terminal (see windows.lua).

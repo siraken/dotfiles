@@ -74,7 +74,7 @@ toggles() {
         notify-send -u low "Idle lock on"
       fi
       ;;
-    "$bar") pkill -SIGUSR1 -x waybar || pkill -SIGUSR1 -f '/bin/waybar' ;;
+    "$bar") pkill -SIGUSR1 -x '\.?waybar(-wrapped)?' || true ;;
   esac
 }
 
