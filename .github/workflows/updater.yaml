@@ -28,12 +28,25 @@ jobs:
           else
             echo "changed=true" >>"$GITHUB_OUTPUT"
           fi
+      # Use the same binary caches as CI and the hosts (nix/modules/nix-cache-list.nix).
+      # Without cache.numtide.com the coding agents from llm-agents in `standard`
+      # are built from source and exceed the runner timeout.
+      - name: Configure binary caches
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          {
+            echo 'NIX_CONFIG<<EOF'
+            nix run .#nix-cache-conf
+            echo 'EOF'
+          } >>"$GITHUB_ENV"
       # This is the validation for the update: a pull request opened with
       # GITHUB_TOKEN does not start a workflow run, so CI will not re-run on the
       # PR itself. It runs again on main once the PR is merged by a human.
       - name: Run nix flake check
         if: steps.update.outputs.changed == 'true'
-        run: nix flake check --print-build-logs
+        run: |
+          nix config show substituters
+          nix flake check --print-build-logs
       - name: Open pull request
         if: steps.update.outputs.changed == 'true'
         env:
@@ -50,7 +63,7 @@ jobs:
             printf 'Automated `nix flake update`.\n\n```\n'
             cat /tmp/flake-update.log
             printf '```\n\n'
-            printf '`nix flake check` passed in the updater job (treefmt, pre-commit, and a pure evaluation of all five profiles).\n'
+            printf '`nix flake check` passed in the updater job (treefmt, pre-commit, pure evaluation of all configurations, and builds of the generic base/standard profiles).\n'
             printf 'A pull request opened with `GITHUB_TOKEN` does not start a workflow run, so CI runs again on `main` after this is merged.\n'
           } >/tmp/pr-body.md
 
