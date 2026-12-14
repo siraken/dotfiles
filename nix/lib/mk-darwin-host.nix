@@ -33,7 +33,12 @@ inputs.nix-darwin.lib.darwinSystem {
 
   modules = [
     ../modules/darwin/base.nix
-    { nixpkgs.overlays = import ./overlays.nix { inherit inputs; }; }
+    {
+      nixpkgs = {
+        hostPlatform = system;
+        overlays = import ./overlays.nix { inherit inputs; };
+      };
+    }
     {
       users.users.${userProfile.username} = {
         name = userProfile.username;

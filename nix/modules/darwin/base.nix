@@ -43,12 +43,7 @@
     };
   };
 
-  nixpkgs = {
-    hostPlatform = "aarch64-darwin";
-    config = {
-      allowUnfree = true;
-    };
-  };
+  nixpkgs.config.allowUnfree = true;
 
   networking.hostName = hostName;
 
