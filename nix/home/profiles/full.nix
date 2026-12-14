@@ -19,7 +19,6 @@
     ../../programs/1password-shell-plugins
     ../../programs/awscli
     ../../programs/azure-cli
-    ../../programs/emacs
     ../../programs/gcloud
     ../../programs/husky
     ../../programs/nano

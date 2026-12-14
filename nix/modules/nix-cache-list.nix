@@ -10,7 +10,7 @@
     "https://nix-community.cachix.org"
     "https://devenv.cachix.org"
     "https://cache.numtide.com"
-    # 上流がビルドしていないもの (mise、unfree な 1password-cli、emacs パッケージ、
+    # 上流がビルドしていないもの (mise、unfree な 1password-cli、
     # このリポジトリ由来の派生) を置く自前のキャッシュ。`nix-cache-push` で更新する。
     "https://siraken-dotfiles.cachix.org"
   ];

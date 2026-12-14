@@ -44,10 +44,6 @@ in
   };
 
   full = {
-    # Editors
-    ee = "emacsclient -nw";
-    emacsd = "emacs --daemon";
-
     # PHP/Laravel
     sail = "[ -f sail ] && sh sail || sh vendor/bin/sail";
     dep = "[ -f dep ] && sh dep || sh vendor/bin/dep";
