@@ -70,13 +70,12 @@
   xdg.configFile = {
     "autostart/blueman.desktop".text = "[Desktop Entry]\nHidden=true\n";
     "autostart/nm-applet.desktop".text = "[Desktop Entry]\nHidden=true\n";
+    "hypr".source = mkRepoLink "config/hypr";
+    "waybar".source = mkRepoLink "config/waybar";
+    "swaync".source = mkRepoLink "config/swaync";
+    "swayosd".source = mkRepoLink "config/swayosd";
+    "wlogout".source = mkRepoLink "config/wlogout";
+    "rofi".source = mkRepoLink "config/rofi";
+    "foot".source = mkRepoLink "config/foot";
   };
-
-  home.file.".config/hypr".source = mkRepoLink "config/hypr";
-  home.file.".config/waybar".source = mkRepoLink "config/waybar";
-  home.file.".config/swaync".source = mkRepoLink "config/swaync";
-  home.file.".config/swayosd".source = mkRepoLink "config/swayosd";
-  home.file.".config/wlogout".source = mkRepoLink "config/wlogout";
-  home.file.".config/rofi".source = mkRepoLink "config/rofi";
-  home.file.".config/foot".source = mkRepoLink "config/foot";
 }

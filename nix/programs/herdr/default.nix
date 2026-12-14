@@ -239,7 +239,7 @@ in
   # herdr-core が起こすので、シェルはアプリではなく core の設定で決まる。指定しないと
   # ログインシェル (macOS では Apple の /bin/zsh) になる。
   # core が起動時に読むので、変えたら `hc server restart` (ターミナルは残る)。
-  home.file.".config/herdr-core/config.toml".source =
+  xdg.configFile."herdr-core/config.toml".source =
     (pkgs.formats.toml { }).generate "herdr-core.toml"
       {
         shell = [ zsh ];

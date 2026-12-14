@@ -5,6 +5,6 @@
 # ディレクトリごと隣に置く。
 { mkRepoLink, ... }:
 {
-  home.file.".config/rex/init.lua".source = mkRepoLink "config/rex/init.lua";
-  home.file.".config/rex/actions".source = mkRepoLink "config/rex/actions";
+  xdg.configFile."rex/init.lua".source = mkRepoLink "config/rex/init.lua";
+  xdg.configFile."rex/actions".source = mkRepoLink "config/rex/actions";
 }
