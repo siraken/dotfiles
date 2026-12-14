@@ -20,6 +20,7 @@ local function commands(host)
     both = system .. " && " .. hm,
     system = system,
     home = hm,
+    cache = "nix-cache-push",
     gc = "nix store gc",
   }
 end
@@ -28,6 +29,7 @@ local targets = {
   { id = "both", title = "Switch both", subtitle = "nix-darwin, then home-manager", icon = "package" },
   { id = "home", title = "Switch home-manager", subtitle = "home-manager switch", icon = "person" },
   { id = "system", title = "Switch nix-darwin", subtitle = "sudo darwin-rebuild switch", icon = "gear" },
+  { id = "cache", title = "Push binary cache", subtitle = "nix-cache-push", icon = "package" },
   { id = "gc", title = "Collect garbage", subtitle = "nix store gc", icon = "database" },
 }
 
@@ -36,7 +38,7 @@ rex.action({
   title = "Dotfiles: Switch…",
   category = "Dotfiles",
   description = "nix-darwin / home-manager の switch を新しいタブで実行する",
-  keywords = "nix darwin-rebuild home-manager switch rebuild gc",
+  keywords = "nix darwin-rebuild home-manager switch rebuild gc cachix cache push",
   args = { target = "string?", dry_run = "boolean?" },
   run = function(ctx, args)
     local host = util.read({ "/bin/hostname", "-s" }):gsub("%s+$", "")
@@ -57,7 +59,7 @@ rex.action({
     end
     local cmd = cmds[target]
     if cmd == nil then
-      error("unknown target " .. tostring(target) .. "; expected both, home, system or gc", 0)
+      error("unknown target " .. tostring(target) .. "; expected both, home, system, cache or gc", 0)
     end
     if args.dry_run then
       return { cwd = dotfiles, command = cmd }
