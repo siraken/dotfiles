@@ -55,8 +55,8 @@ curl -sSfL https://artifacts.nixos.org/nix-installer | sh -s -- install --enable
 # Clone
 git clone --depth 1 \
   https://github.com/siraken/dotfiles.git \
-  ~/repos/github.com/siraken/dotfiles
-cd ~/repos/github.com/siraken/dotfiles
+  ~/dotfiles
+cd ~/dotfiles
 
 # First-time install
 sudo nix run nix-darwin#darwin-rebuild -- switch --flake .#THE_NAME
