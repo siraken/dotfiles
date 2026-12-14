@@ -28,7 +28,7 @@
 
   home = {
     sessionPath = (import ../../modules/path.nix { inherit lib pkgs; }).full;
-    sessionVariables = import ../../modules/variable.nix { inherit config lib pkgs; };
+    sessionVariables = (import ../../modules/variable.nix { inherit config lib pkgs; }).full;
 
     shellAliases =
       let

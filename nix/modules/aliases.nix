@@ -35,6 +35,12 @@ in
   standard = {
     # Mise
     mr = "mise run";
+
+    # AI tools (`programs/coding-agents` lives in the `standard` profile)
+    cc = "claude";
+    ccd = "claude --dangerously-skip-permissions";
+    oc = "opencode";
+    cx = "codex";
   };
 
   full = {
@@ -61,21 +67,6 @@ in
     # DevOps
     tf = "terraform";
     act = "act --container-architecture linux/amd64";
-
-    # Applications
-    spt = "spotify_player";
-    wez = "wezterm";
-    hr = "herdr";
-
-    # AI tools
-    cc = "claude";
-    ccd = "claude --dangerously-skip-permissions";
-    oc = "opencode";
-    cx = "codex";
-  }
-  // optionalAttrs isDarwin {
-    mamp-htdocs = "cd /Applications/MAMP/htdocs";
-    lisp-server = "sbcl --load $HOME/.local/share/nvim/site/pack/packer/start/vlime/lisp/start-vlime.lisp";
   };
 
   # WSL hosts only (applied by the `full` profile when `isWSL`). The Windows

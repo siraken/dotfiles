@@ -5,6 +5,7 @@
 # home-manager, independent of nix-darwin / NixOS, so the same profile applies
 # unchanged on macOS and Linux.
 {
+  config,
   pkgs,
   lib,
   ...
@@ -26,6 +27,7 @@
   home = {
     # preferXdgDirectories = true; # to be enabled
     sessionPath = (import ../../modules/path.nix { inherit lib pkgs; }).base;
+    sessionVariables = (import ../../modules/variable.nix { inherit config lib pkgs; }).base;
     shellAliases = (import ../../modules/aliases.nix { inherit pkgs; }).base;
     packages = (import ../../modules/packages.nix { inherit pkgs; }).base;
 

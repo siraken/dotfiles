@@ -233,6 +233,8 @@ in
     pkgs.herdr-core
   ];
 
+  home.shellAliases.hr = "herdr";
+
   # TUI 版の terminal.default_shell に当たるもの。デスクトップ版のターミナルは
   # herdr-core が起こすので、シェルはアプリではなく core の設定で決まる。指定しないと
   # ログインシェル (macOS では Apple の /bin/zsh) になる。

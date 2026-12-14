@@ -6,6 +6,8 @@
     enable = !pkgs.stdenv.hostPlatform.isDarwin;
   };
 
+  home.shellAliases.wez = "wezterm";
+
   # Mutable (out-of-store) symlink: edited in place, no rebuild required.
   home.file.".config/wezterm".source = mkRepoLink "config/wezterm";
 }
