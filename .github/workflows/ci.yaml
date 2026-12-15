@@ -13,9 +13,13 @@ jobs:
   check:
     name: Nix Flake Check
     runs-on: ubuntu-latest
+    # A warm run takes 3-4 minutes. A cache miss on a large package (codex from
+    # llm-agents) compiles for over an hour and then loses the runner, so give
+    # up early instead of holding it until the 6-hour default.
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - uses: DeterminateSystems/determinate-nix-action@131015bad844610e5e6300f8a143bf625d3e74f4 # v3.17.0
+      - uses: actions/checkout@v7.0.1
+      - uses: DeterminateSystems/determinate-nix-action@v3.25.0
       # Use the same binary caches as the hosts (nix/modules/nix-cache-list.nix).
       # Without cache.numtide.com the coding agents from llm-agents (codex,
       # claude-code, ...) in the `standard` profile are built from source, and
@@ -36,3 +40,16 @@ jobs:
         run: |
           nix config show substituters
           nix flake check --print-build-logs
+  # Checks .github/workflows/actions.lock against the workflows and upstream.
+  # After changing any `uses:`, run `gh actions-lock` and commit the lockfile.
+  verify-actions-lock:
+    name: Verify Actions Lockfile
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1

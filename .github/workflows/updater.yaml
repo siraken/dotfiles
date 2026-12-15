@@ -12,13 +12,16 @@ jobs:
   update:
     name: Update Flake
     runs-on: ubuntu-latest
+    # Same budget as the CI check: a warm run takes 3-4 minutes, and a cache
+    # miss on a large package would otherwise hold the runner for over an hour.
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@v7.0.1
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - uses: DeterminateSystems/determinate-nix-action@131015bad844610e5e6300f8a143bf625d3e74f4 # v3.17.0
+      - uses: DeterminateSystems/determinate-nix-action@v3.25.0
       - name: Update flake.lock
         id: update
         run: |
