@@ -61,6 +61,9 @@ let
     ".playwright-mcp/"
     "**/.claude/settings.local.json"
     "**/.claude/worktrees/"
+    # Sakana Code keeps each session's transcript (including the contents of
+    # files it read) in the project; the rest of .sakana/ is meant to be shared.
+    "**/.sakana/sessions/"
     "AGENTS.local.md"
     "mise.local.toml"
     ".pre-commit-config.yaml"
