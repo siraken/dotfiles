@@ -127,6 +127,10 @@
       pulse.enable = true;
     };
 
+    # Reach the other machines over the tailnet. Log in once with
+    # `sudo tailscale up`; the node key then persists in /var/lib/tailscale.
+    tailscale.enable = true;
+
     printing.enable = true;
     avahi = {
       enable = true;

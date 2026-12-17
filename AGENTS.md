@@ -125,7 +125,7 @@ Manages 40+ tool configurations across multiple categories:
 - **Security**: 1Password Shell Plugins
 - **Media**: Spotify-player, yt-dlp
 - **AI Agents**: Claude Code, Antigravity CLI, Codex, OpenCode, APM
-- **Networking**: Tailscale
+- **Networking**: Tailscale (`siraken-mba`)
 
 ### Target Architectures
 
