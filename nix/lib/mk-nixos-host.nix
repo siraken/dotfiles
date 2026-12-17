@@ -31,6 +31,7 @@ inputs.nixpkgs.lib.nixosSystem {
 
   modules = [
     ../modules/nix-caches.nix
+    ../modules/nixos/nix-ld.nix
     ../modules/nixos/zsh.nix
     (
       { lib, ... }:
