@@ -8,6 +8,9 @@
     ../../modules/darwin/workstation.nix
     ./system.nix
     {
+      # Homebrew cleanup would uninstall what only dotfiles-private declares.
+      dotfiles.private.required = true;
+
       services = {
         spotifyd = {
           enable = true;
@@ -27,6 +30,10 @@
 
       homebrew = {
         taps = [
+          # Installed by hand before cleanup was enabled; nothing from it is
+          # installed right now.
+          "novalumo/tap"
+          "stablyai/orca"
         ];
         brews = [
           "apktool"
@@ -86,6 +93,18 @@
           "xcodegen"
           "zola"
           "pinact"
+
+          # Already installed when cleanup was enabled; keep or drop each one
+          # while taking stock. Most shadow a Nix-provided copy on PATH.
+          "awscli"
+          "imagemagick"
+          "jq"
+          "mise"
+          "mysql-client@8.4"
+          # `openssl` now resolves to openssl@4, but nix/modules/path.nix puts
+          # the keg-only openssl@3 on PATH.
+          "openssl@3"
+          "pdfcrack"
         ];
         casks = [
           "alt-tab"
@@ -159,6 +178,20 @@
           "xquartz"
           "zoom"
           "zulu@17"
+
+          # Already installed when cleanup was enabled; keep or drop each one
+          # while taking stock.
+          "antigravity"
+          "cloudflare-warp"
+          "godot"
+          "google-gemini"
+          "homebrew-app"
+          "orca"
+          "ping-notifier"
+          "thunderbird"
+          "vivaldi"
+          "webtorrent"
+          "whisky"
         ];
       };
     }

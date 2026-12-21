@@ -85,7 +85,11 @@
     onActivation = {
       autoUpdate = true;
       upgrade = false;
-      cleanup = "none";
+      # Keep what Homebrew has installed in step with the lists here: on every
+      # switch anything not declared is uninstalled (and undeclared taps are
+      # untapped). "uninstall" rather than "zap" so a cask dropped by mistake
+      # keeps its settings and data, and reinstalling it brings it back as it was.
+      cleanup = "uninstall";
     };
     taps = [
     ];

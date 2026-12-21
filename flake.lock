@@ -391,6 +391,17 @@
         "type": "github"
       }
     },
+    "private": {
+      "locked": {
+        "path": "./nix/private-stub",
+        "type": "path"
+      },
+      "original": {
+        "path": "./nix/private-stub",
+        "type": "path"
+      },
+      "parent": []
+    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -405,6 +416,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixvim": "nixvim",
         "op-shell-plugins": "op-shell-plugins",
+        "private": "private",
         "treefmt-nix": "treefmt-nix"
       }
     },
