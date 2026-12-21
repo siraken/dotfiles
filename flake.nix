@@ -69,9 +69,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # dotfiles-private = {
-    #   url = "git+ssh://git@github.com/siraken/dotfiles-private";
-    # };
+    # siraken/dotfiles-private: SSH hosts, /etc/hosts, client tooling and other
+    # settings that must not appear in this public repository. The locked
+    # input is an empty stand-in, so CI, the updater and `nix run github:...`
+    # never need access to the private repository; the switch apps replace it
+    # with the local checkout. See nix/private-stub/flake.nix.
+    private.url = "path:./nix/private-stub";
   };
 
   outputs =
@@ -88,7 +91,6 @@
       llm-agents,
       nixos-wsl,
       op-shell-plugins,
-      # dotfiles-private,
       ...
     }:
     let
@@ -233,21 +235,36 @@
           apps =
             let
               homeManager = "${home-manager.packages.${system}.home-manager}/bin/home-manager";
+              # Replace the empty `private` input with the local dotfiles-private
+              # checkout ($DOTFILES_PRIVATE, ~/dotfiles-private by default). It is
+              # read from disk, so no credentials are involved, even under sudo.
+              # Without a checkout the stand-in stays, and a host that requires
+              # it refuses to activate (nix/modules/private-guard.nix).
+              withPrivate = ''
+                set -e
+                private_dir="''${DOTFILES_PRIVATE:-$HOME/dotfiles-private}"
+                private_args=()
+                if [ -f "$private_dir/flake.nix" ]; then
+                  private_args=(--override-input private "git+file://$private_dir")
+                else
+                  echo "warning: $private_dir not found; applying without dotfiles-private" >&2
+                fi
+              '';
               # nix-darwin / NixOS owns the OS layer and home-manager the user
               # environment; apply both, OS first.
               switchDarwinHost = host: ''
-                set -e
-                sudo darwin-rebuild switch --flake ${self}#${host}
-                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host}
+                ${withPrivate}
+                sudo darwin-rebuild switch --flake ${self}#${host} "''${private_args[@]}"
+                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host} "''${private_args[@]}"
               '';
               switchNixosHost = host: ''
-                set -e
-                sudo nixos-rebuild switch --flake ${self}#${host}
-                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host}
+                ${withPrivate}
+                sudo nixos-rebuild switch --flake ${self}#${host} "''${private_args[@]}"
+                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host} "''${private_args[@]}"
               '';
               switchHomeOnly = host: ''
-                set -e
-                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host}
+                ${withPrivate}
+                ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@${host} "''${private_args[@]}"
               '';
             in
             {
@@ -270,20 +287,20 @@
               # Detect the current host and apply its OS layer (when managed here)
               # followed by its standalone home-manager configuration.
               switch = mkApp pkgs "switch" ''
-                set -e
+                ${withPrivate}
                 host="$(uname -n)"
                 host="''${host%%.*}"
                 case "$host" in
                   siraken-mbp | siraken-macmini)
-                    sudo darwin-rebuild switch --flake ${self}#"$host"
-                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host"
+                    sudo darwin-rebuild switch --flake ${self}#"$host" "''${private_args[@]}"
+                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host" "''${private_args[@]}"
                     ;;
                   siraken-mba | wsl-nixos)
-                    sudo nixos-rebuild switch --flake ${self}#"$host"
-                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host"
+                    sudo nixos-rebuild switch --flake ${self}#"$host" "''${private_args[@]}"
+                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host" "''${private_args[@]}"
                     ;;
                   wsl-ubuntu)
-                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host"
+                    ${homeManager} switch -b ${backupFileExtension} --flake ${self}#${userProfile.username}@"$host" "''${private_args[@]}"
                     ;;
                   *)
                     echo "switch: unknown host '$host'; pass an explicit target or apply a generic profile" >&2

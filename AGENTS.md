@@ -21,13 +21,14 @@ nix run .#switch
 # macOS: both layers at once (`nix run .#macmini` for the Mac mini)
 nix run .#mbp
 
-# macOS: one layer at a time
-sudo darwin-rebuild switch --flake .#siraken-mbp
-home-manager switch -b hm-backup --flake .#siraken@siraken-mbp
+# macOS: one layer at a time. By hand, pass the dotfiles-private checkout
+# yourself (the switch apps above do it for you; see "Private configuration")
+sudo darwin-rebuild switch --flake .#siraken-mbp --override-input private git+file://$HOME/dotfiles-private
+home-manager switch -b hm-backup --flake .#siraken@siraken-mbp --override-input private git+file://$HOME/dotfiles-private
 
 # NixOS: both layers at once (`nix run .#mba`, `nix run .#wsl-nixos`) or one at a time
-sudo nixos-rebuild switch --flake .#wsl-nixos
-home-manager switch -b hm-backup --flake .#siraken@wsl-nixos
+sudo nixos-rebuild switch --flake .#wsl-nixos --override-input private git+file://$HOME/dotfiles-private
+home-manager switch -b hm-backup --flake .#siraken@wsl-nixos --override-input private git+file://$HOME/dotfiles-private
 
 # Try the siraken-mba desktop in QEMU (see nix/hosts/siraken-mba/vm.nix)
 nixos-rebuild build-vm --flake .#siraken-mba && ./result/bin/run-siraken-mba-vm
@@ -103,15 +104,22 @@ Personal dotfiles management system combining Nix and declarative configuration 
 - nixvim and shell-integration tools (atuin, direnv, starship, etc.) remain fully Nix-managed.
 - Exception: `home/.claude/settings.json` is **not** linked. It is the declarative base (plus the deny / ask lists generated from `policy.nix`) that `nix/programs/coding-agents/claude-settings.nix` merges into a regular `~/.claude/settings.json` on every switch (three-way, `merge-settings.jq`), so what Claude Code and other tools write at runtime (auto mode notes, hooks, `/config` changes, backups) stays in `~/.claude` and never reaches this public repo. Edit the repo file and switch to change a declared setting.
 
+**Private configuration (`private` input)**:
+
+- Anything that must not appear in this public repository (SSH hosts, client tooling installed through Homebrew, git personas) lives in the private `siraken/dotfiles-private` flake. Its `darwinModules.default` / `nixosModules.default` / `homeManagerModules.default` are imported by `mk-darwin-host.nix`, `mk-nixos-host.nix` and the known hosts in `nix/home/default.nix`; generic profiles never load it.
+- The locked `private` input is `nix/private-stub`, an empty flake with the same outputs. CI, the flake updater and `nix run github:...` only ever see it, so nothing here needs access to the private repository. Keep its outputs in step with dotfiles-private.
+- The switch apps replace it with the local checkout (`--override-input private git+file://$DOTFILES_PRIVATE`, `~/dotfiles-private` by default). It is read from disk, so no SSH agent or GitHub token is involved, even under `sudo`. Do not lock the GitHub URL instead: CI and the updater cannot fetch it.
+- A host that depends on it sets `dotfiles.private.required = true` (`nix/modules/private-guard.nix`); activating it against the stand-in then fails instead of silently dropping private settings — with Homebrew cleanup on, that would uninstall what only dotfiles-private declares. The check runs at activation, so evaluation against the stand-in still passes. NixOS hosts have no such check (a failing NixOS activation script does not stop the switch).
+
 **Per-persona git config (`secrets.toml`)**:
 
 - The mechanism itself lives in [git-personas.nix](https://github.com/siraken/git-personas.nix), a flake input exposing a home-manager module. `nix/programs/git/default.nix` only imports it and sets `programs.gitPersonas.personasFile`; do not add generator scripts back here.
-- `secrets.toml` (git-ignored, schema in `secrets.example.toml`) lists `gitPersonas` entries of `{ dir, configFile }` plus the optional `credentialHosts` and `env`. The file is TOML; JSON is not accepted.
+- The personas file is provided by dotfiles-private, which sets `personasFile`; `secrets.toml` in this checkout (git-ignored) is only the fallback for a host that does not load it. Either file (schema in `secrets.example.toml`) lists `gitPersonas` entries of `{ dir, configFile }` plus the optional `credentialHosts` and `env`. The file is TOML; JSON is not accepted.
 - It is **never read during evaluation**. Activation scripts regenerate `~/.config/git.custom/personas.gitconfig` and the per-persona `.envrc` files on every switch; the generated include is appended with `mkAfter` so persona overrides win over the shared config — git ignores a missing include path.
 - `credentialHosts` empties the credential helper list for those hosts globally, and the per-persona body puts it back, so a stored token is reachable only from `~/repos/<dir>/`. Cloning *into* that directory still works (git re-reads its config once the repository exists); cloning from anywhere else prompts.
 - `env` is written to `~/repos/<dir>/.envrc` for tools that key off a host, such as `GITLAB_HOST` for glab. An `.envrc` the module did not write is never overwritten.
 - Evaluation therefore stays pure: **no `--impure` flag is needed anywhere**. Do not reintroduce `builtins.readFile` / `builtins.pathExists` on paths outside the flake; under pure evaluation they fail silently and produce a different system than the one CI checked.
-- The per-persona bodies (`~/.config/git.custom/<configFile>`) are maintained by hand outside the repo.
+- The per-persona bodies (`~/.config/git.custom/<configFile>`) come from dotfiles-private as well; on a host without it they are maintained by hand.
 
 ### Configuration Coverage
 

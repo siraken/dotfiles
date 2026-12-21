@@ -198,11 +198,13 @@ in
   # Installed separately because `lfs.package` is null (see above).
   home.packages = [ pkgs.git-lfs ];
 
-  # Per-client identity, credential confinement and `.envrc` files. secrets.toml
-  # is read at *activation* time, never during evaluation, so the flake stays
-  # pure and a machine without the file simply gets no client configuration.
+  # Per-client identity, credential confinement and `.envrc` files. The personas
+  # file is read at *activation* time, never during evaluation, and a machine
+  # without one simply gets no client configuration. dotfiles-private points
+  # `personasFile` at its own copy; secrets.toml in this checkout is the
+  # fallback for a host that does not load it.
   programs.gitPersonas = {
     enable = true;
-    personasFile = "${config.dotfiles.path}/secrets.toml";
+    personasFile = lib.mkDefault "${config.dotfiles.path}/secrets.toml";
   };
 }

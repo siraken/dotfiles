@@ -75,7 +75,17 @@ in
 lib.mapAttrs' (
   host: cfg:
   lib.nameValuePair "${userProfile.username}@${host}" (mkHome {
-    inherit (cfg) system homeModule;
+    inherit (cfg) system;
+    # Known hosts also load dotfiles-private (an empty stand-in unless the
+    # switch apps override it). Generic profiles never do: they are applied
+    # straight from GitHub by hosts that have no access to it.
+    homeModule = {
+      imports = [
+        cfg.homeModule
+        inputs.private.homeManagerModules.default
+        ../modules/private-guard.nix
+      ];
+    };
     extraSpecialArgs.isWSL = cfg.isWSL or false;
   })
 ) hosts

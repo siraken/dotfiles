@@ -30,6 +30,10 @@ inputs.nixpkgs.lib.nixosSystem {
   specialArgs = { inherit inputs userProfile; };
 
   modules = [
+    # dotfiles-private (an empty stand-in unless the switch apps override it).
+    # No activation guard: a NixOS activation script that fails does not stop
+    # the switch, so a NixOS host cannot refuse the stand-in the way a Mac does.
+    inputs.private.nixosModules.default
     ../modules/nix-caches.nix
     ../modules/nixos/nix-ld.nix
     ../modules/nixos/zsh.nix

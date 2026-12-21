@@ -33,6 +33,9 @@ inputs.nix-darwin.lib.darwinSystem {
 
   modules = [
     ../modules/darwin/base.nix
+    # dotfiles-private (an empty stand-in unless the switch apps override it).
+    inputs.private.darwinModules.default
+    ../modules/private-guard.nix
     {
       nixpkgs = {
         hostPlatform = system;
