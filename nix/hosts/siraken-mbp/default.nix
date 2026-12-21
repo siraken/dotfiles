@@ -95,11 +95,10 @@
           "pinact"
 
           # Already installed when cleanup was enabled; keep or drop each one
-          # while taking stock. Most shadow a Nix-provided copy on PATH.
-          "awscli"
+          # while taking stock. Formulae that only come in as dependencies
+          # (awscli, jq, mise) are not listed: cleanup keeps every dependency
+          # of what is declared, and drops it with the last formula needing it.
           "imagemagick"
-          "jq"
-          "mise"
           "mysql-client@8.4"
           # `openssl` now resolves to openssl@4, but nix/modules/path.nix puts
           # the keg-only openssl@3 on PATH.
