@@ -94,7 +94,7 @@ in
       example = [ "claude-code" ];
       description = ''
         The agents to install, by package name (claude-code, codex,
-        antigravity-cli, opencode, pi, apm, copilot-cli, cursor-agent, grok,
+        antigravity-cli, opencode, pi, apm, copilot-cli, grok,
         muse-code); null installs all of them. Their configuration is written
         either way.
       '';
@@ -102,13 +102,12 @@ in
   };
 
   config = {
-    # cursor-agent, grok, muse-code and pi have no Home Manager MCP integration
+    # grok, muse-code and pi have no Home Manager MCP integration
     # and no managed permission settings (pi has none at all), so the shared
     # MCP list and policy do not reach them.
     # apm: Agent Package Manager (Microsoft) - dependency manager for AI agents
     home.packages = lib.filter (p: p != null) [
       (agentPackage "apm" pkgs.llm-agents.apm)
-      (agentPackage "cursor-agent" pkgs.llm-agents.cursor-agent)
       (agentPackage "grok" pkgs.llm-agents.grok)
       (agentPackage "muse-code" pkgs.llm-agents.muse-code)
     ];
