@@ -37,6 +37,8 @@ in
       "/Applications/Spark Desktop.app"
       "/Applications/Slack.app"
       "/Applications/Discord.app"
+      "/Applications/DaVinci Resolve/DaVinci Resolve.app"
+      "/Applications/Rex.app"
       "/Applications/Obsidian.app"
       "/Applications/Spotify.app"
     ];
